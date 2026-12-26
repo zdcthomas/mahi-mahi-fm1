@@ -15,6 +15,7 @@ complete source under the same licence too.
 | From OberVave: the storage (blobs, slots), `LCD_IDLE`, the SMK-37 wiring of `platform.c`, `store.h`, the pad event queue in `smk_input.h`, `tests/smk_flash_test.c`, `tests/run_tests.sh`, the CI workflow | Copyright (C) 2026 zvenson |
 | From OberVave (0.6): `firmware/src/kit_clock.h` (the MIDI clock lock), `kit_midi.h`, `kit_backup.h`, `kit_link.h`, `kit_mirror.h` and the mirror hooks in `lcd.c`, `MIDI_RT_HOOK` in `usb.c` and `midi_uart.c`; `tests/clock_sync_test.py`, `tests/backup_test.c` | Copyright (C) 2026 zvenson; the backup asked for by dmochen (zvenson/obervave#15) |
 | The app `firmware/src/dinghy.c`, the wiring `platform.c`, the host mode `tests/`, the docs | zvenson |
+| Mahi Mahi (this fork of Dinghy): the instrument in `firmware/src/dinghy.c` and `firmware/src/rt_*.h`, `prototype/`, `tests/mahi/`, `tests/scripts/mahi.txt`, `tutorial*.txt`, `tools/gen_mahi.js` | Copyright (C) 2026 zdcthomas, GPL-3.0-only, on Dinghy's app and host mode (zvenson) |
 
 ## Third-party material
 
@@ -26,8 +27,8 @@ complete source under the same licence too.
 
 ## The logo
 
-`assets/logo.svg` / `logo.png` carry the designburg signet: Copyright (C) designburg, all rights reserved, not under
-the GPL. It marks Dinghy itself; a fork uses its own logo.
+Dinghy's logo carries the designburg signet (Copyright (C) designburg, all rights reserved, not under the GPL). It
+marks Dinghy itself and is not used or included in this fork.
 
 ## Trademarks
 

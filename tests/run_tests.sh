@@ -16,14 +16,12 @@ CC="${CC:-cc} -O1 -Wall -Wno-unused-function"
 fail=0
 run() { echo "== $1"; shift; "$@" || fail=1; }
 
-[ -f build/dinghy.fwsc ] || { echo "run ./build.sh first"; exit 1; }
+[ -f build/mahi-mahi.fwsc ] || { echo "run ./build.sh first"; exit 1; }
 
-run "FM-1 app on the host: the default script plays, screens and sound" sh tests/run_host.sh
-run "SMK-37 app on the host: the default script" env BOARD=smk37 sh tests/run_host.sh
-run "FM-1 MIDI: USB, the TRS jack, a clock, the channel" sh tests/run_host.sh tests/scripts/midi.txt
-run "SMK-37: velocity, a pad, an outer key, the pitch wheel" env BOARD=smk37 sh tests/run_host.sh tests/scripts/smk37.txt
-run "FM-1 basics: GLOBAL page, click, PLAY, a MIDI clock, bend, sustain, CC 7, all notes off" sh tests/run_host.sh tests/scripts/basics.txt
-run "MIDI clock sync: locked to a master for 5 minutes, no drift (kit_clock.h)" python3 tests/clock_sync_test.py
+run "Mahi Mahi: the model, the pictures and the sound against the prototype; random hands; saves (needs node)" sh tests/mahi/run.sh
+run "Mahi Mahi on the host: a visitor, breeding, the steps, the menu, six creatures" sh tests/run_host.sh tests/scripts/mahi.txt
+run "Mahi Mahi on the host: the tutorial from the first start to the end, a skip, the old team back" sh tests/run_host.sh tests/scripts/tutorial.txt
+run "Mahi Mahi on the host: the tutorial with a team saved: keep the new one, get the old one back" sh tests/run_host.sh tests/scripts/tutorial_keep.txt
 $CC -Ifirmware/hal -Ifirmware/src -o "$OUT/backup_test" tests/backup_test.c
 run "backup over SysEx: HELLO, READ, ERASE, WRITE, DONE, the region guard (kit_backup.h)" "$OUT/backup_test"
 
@@ -33,13 +31,13 @@ $CC -o "$OUT/smk_wheel_test" tests/smk_wheel_test.c
 run "SMK-37 pitch wheel: the bend is back to 0 at rest, however slowly the wheel was moved" "$OUT/smk_wheel_test"
 
 $CC -o "$OUT/ota_test" tests/ota_test.c
-run "M-UPGRADE entry (FM-1)" "$OUT/ota_test" build/dinghy.fwsc
+run "M-UPGRADE entry (FM-1)" "$OUT/ota_test" build/mahi-mahi.fwsc
 head -c 60000 build/dinghy.bin > "$OUT/old_app.bin"
 python3 tools/fm1pkg_make.py "$OUT/old_app.bin" build/loader/ota.bin "$OUT/old.fwsc" >/dev/null
 $CC -o "$OUT/ldr_screen_test" tests/ldr_screen_test.c
 run "update loader's screen (from Skiff): UPDATE MODE, WRITING and its bar, UPDATE FAILED" "$OUT/ldr_screen_test" "$OUT"
 $CC -o "$OUT/ldr_test" tests/ldr_test.c
-run "update loader (FM-1): other app -> this build" "$OUT/ldr_test" "$OUT/old.fwsc" build/dinghy.fwsc
+run "update loader (FM-1): other app -> this build" "$OUT/ldr_test" "$OUT/old.fwsc" build/mahi-mahi.fwsc
 
 # SMK-37: the OTA staging and the loader windows on SMK-layout packages (made here from the FM-1 binaries: only the
 # layout and the protocol are under test), then the real SMK packages
@@ -56,11 +54,11 @@ done
 $CC -DBOARD_SMK37=1 -o "$OUT/ldr_test_smk" tests/ldr_test.c
 run "update loader, SMK-37: app area 0x4000-0x9CFFF, protected ranges untouched" "$OUT/ldr_test_smk" "$OUT/smk_old.fwsc" "$OUT/smk_new.fwsc"
 found=0
-for m in ":SMK-37 Pro_99" "-elite:SMK-37 Elite_99" "-mke:MKE-P37_99"; do
-    for f in build/dinghy*-smk37${m%%:*}.fwsc; do
+for m in ":SMK-37 Pro_95" "-elite:SMK-37 Elite_95" "-mke:MKE-P37_95"; do
+    for f in build/mahi-mahi*-smk37${m%%:*}.fwsc; do
         [ -f "$f" ] || continue
         found=1
-        v=$(echo "$f" | sed -n 's/.*dinghy-[0-9]\.\([0-9]\).*/\1/p'); v=${v:-0}
+        v=$(echo "$f" | sed -n 's/.*mahi-mahi-[0-9]\.\([0-9]\).*/\1/p'); v=${v:-0}
         run "SMK-37 package $f: layout, identity ${m#*:}$v, the loader marker" python3 tests/smk_pkg_test.py "$f" "${m#*:}$v"
     done
 done

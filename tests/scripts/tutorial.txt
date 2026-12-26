@@ -1,0 +1,121 @@
+# the tutorial from the first start to the end; again from the menu, a skip, and back to the old team
+500 shot
+550 keys 0x1
+730 keys 0
+1050 shot
+4800 shot
+4850 keys 0x1
+5030 keys 0
+5150 keys 0x4
+5330 keys 0
+5450 keys 0x10
+5630 keys 0
+5750 keys 0x40
+5930 keys 0
+6050 keys 0x1
+6230 keys 0
+6550 shot
+10300 shot
+10350 btn 12
+10850 shot
+14600 shot
+14650 enc 1 1
+15150 shot
+18900 shot
+18950 btn 3
+19450 shot
+23200 shot
+23250 btn 8
+26750 shot
+30500 shot
+30550 keys 0x10
+30730 keys 0
+30850 keys 0x80
+31030 keys 0
+31150 keys 0x800
+31330 keys 0
+31450 keys 0x1000
+31630 keys 0
+31750 keys 0x10000
+31930 keys 0
+32050 keys 0x80
+32230 keys 0
+32550 shot
+36300 shot
+36350 btn 9
+36850 shot
+40600 shot
+40650 enc 1 3
+40950 keys 0x40
+41130 keys 0
+41450 shot
+45200 shot
+45250 btn 13
+45550 keys 0x1
+45730 keys 0
+45850 keys 0x40
+46030 keys 0
+46150 keys 0x80
+46330 keys 0
+46450 keys 0x10
+46630 keys 0
+46750 keys 0x800
+46930 keys 0
+47250 shot
+51000 shot
+51050 btn 13
+51550 shot
+55300 shot
+55350 btn 10
+55850 shot
+59600 shot
+59650 btn 10
+63150 shot
+66900 shot
+66950 btn 9
+67450 shot
+71200 shot
+71250 btn 11
+71750 shot
+75500 shot
+75550 keys 0x4
+75730 keys 0
+75850 keys 0x200
+76030 keys 0
+76150 keys 0x10000
+76330 keys 0
+76650 shot
+80400 shot
+80450 enc 2 2
+80950 shot
+84700 shot
+84750 btn 11
+85250 shot
+89000 shot
+89050 btn 2
+89350 btn 2
+89850 shot
+93600 shot
+93650 btn 9
+96650 shot
+96700 btndown 0
+96710 btndown 1
+96760 btnup 0
+96770 btnup 1
+96970 shot
+97020 btn 12
+100020 shot
+100070 btndown 0
+100080 btndown 1
+100130 btnup 0
+100140 btnup 1
+100340 shot
+100390 btn 11
+100690 shot
+100740 btndown 0
+100750 btndown 1
+100800 btnup 0
+100810 btnup 1
+101010 btn 12
+103510 shot
+103560 end
