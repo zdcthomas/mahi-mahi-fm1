@@ -38,7 +38,7 @@ go back to M-VAVE's own firmware, use the [FM-1 Firmware Hub](https://thefirmwar
 | --- | --- | --- | --- |
 | Keys | play the selected creature | white: the 16 steps; black: the bar and the drum | |
 | FX SCL ENV LFO EDIT GLO | places 1 to 6; again: mute | | parent 2 |
-| HOME | call a visitor / let it go | one track or all six | cancel |
+| HOME | call a visitor / let it go | one track or all six; while a guest plays: let it go | cancel |
 | SAVE | undo; while a guest plays: keep it | | |
 | ARP | breed | | make the child |
 | PLAY, REC | play, record | REC: write the notes you play | |
@@ -46,7 +46,7 @@ go back to M-VAVE's own firmware, use the [FM-1 Firmware Hub](https://thefirmwar
 | SELECT | the place | the step | parent 1 |
 | PRESETS | swap a creature in, compare the guests | | parent 2 |
 | ALGORITHM | what a key plays: a note up to a seventh chord; a drum creature: how much of its own beat | | |
-| KNOB 1..4 | level, loop bars, scale, tempo | note or drum, length, loudness, tempo | |
+| KNOB 1..4 | level, loop bars, scale, tempo | note or drum, length (a drum creature: loop bars), loudness, tempo | |
 
 **OCT- and OCT+ together** open the menu: a new team, six at once, the last team, the tutorial. **MASTER** is the volume.
 MIDI in plays the selected creature.
@@ -55,13 +55,13 @@ The team saves itself when the loop is stopped and you do nothing for 3 seconds.
 
 ## Build it
 
-On Linux (x86-64) with Python 3 and Pillow:
+On Linux (x86-64) with Python 3, Pillow and curl; the host mode and the tests also need a C compiler (`cc`), and the tests need node:
 
 ```sh
 tools/ci_setup.sh                # JieLi's toolchain and three SDK files, pinned by SHA-256
 ./build.sh                       # -> build/mahi-mahi.fwsc; fails on what would brick an FM-1
 tests/run_host.sh                # the same firmware on your computer: a WAV and the screens as PNG
-sh tests/run_tests.sh            # all host tests, after a build; needs node too
+sh tests/run_tests.sh            # all host tests, after a build
 ```
 
 CI does the same for every push. A tag `vX.Y`, with a `## X.Y` section in [CHANGELOG.md](CHANGELOG.md), publishes a
